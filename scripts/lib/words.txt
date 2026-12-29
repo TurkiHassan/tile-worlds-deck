@@ -1,0 +1,208 @@
+# The words people use, and what the library has for them. One idea a line:
+# words (Arabic, then English) | icons | ready things for "model" | places for "rooms"
+# find.mjs reads this file; every name in it is checked by doctor.mjs.
+
+# people
+شخص أشخاص إنسان فرد أفراد مستخدم عميل عملاء زبون زبائن person human user customer client | user circle-user user-check | person |
+ناس فريق فرق مجموعة عضو أعضاء جمهور متطوعون people team group members audience volunteers crew | users users-round handshake | person | meeting
+موظف عامل عمال عمل مهنة مهن وظيفة وظائف توظيف employee worker job career hiring staff | briefcase id-card user-plus hard-hat | person building | office
+مدير مدراء قائد قادة إدارة قيادة manager leader management leadership director | crown compass flag target | flag | office meeting
+طفل أطفال رضيع أسرة عائلة child kids baby family parent | baby heart house users | person house | home
+طالب طلاب معلم مدرسة مدارس تعليم دراسة student teacher school education study teach pupil | graduation-cap school book-open pencil | book globe | class library
+جامعة كلية تخرج شهادة university college degree diploma graduate certificate | graduation-cap university scroll-text award | book building | class library
+تدريب دورة مهارة مهارات تعلم training course skill learning workshop | presentation brain target dumbbell | screen book | training workshop
+طبيب أطباء ممرض مريض مرضى صحة علاج doctor nurse patient health treatment medical care | stethoscope heart-pulse pill hospital | person flask | clinic ward
+مستشفى عيادة طوارئ إسعاف hospital clinic emergency ambulance | hospital ambulance siren cross | building car | ward clinic reception
+ضيف ضيوف زائر زوار سائح سياح ضيافة استقبال guest visitor tourist hospitality reception welcome | concierge-bell luggage hand-heart | person cup | reception
+متبرع تبرع خير زكاة donor donation charity giving | hand-heart hand-coins gift heart-handshake | gift coins |
+تعاون شراكة اتفاق شريك شركاء cooperation partnership agreement deal partner | handshake heart-handshake puzzle link | person | meeting
+
+# work, money, trade
+مال أموال نقود ريال دولار سعر أسعار تكلفة تكاليف money cash price cost dollar riyal | banknote coins wallet circle-dollar-sign | coins |
+ربح أرباح دخل إيراد مبيعات نمو profit income revenue sales growth | trending-up chart-line hand-coins badge-percent | coins | shop
+خسارة خسائر انخفاض تراجع هبوط loss decline drop decrease fall | trending-down arrow-down circle-alert | |
+ميزانية محاسبة ضريبة ضرائب فاتورة فواتير budget accounting tax invoice receipt bill | calculator receipt file-text landmark | coins book | office
+بنك بنوك مصرف مصارف قرض قروض ادخار استثمار bank loan saving investment finance | landmark piggy-bank chart-line vault | coins building | reception office
+متجر متاجر دكان بيع شراء تسوق سوق shop store buy sell shopping market retail | store shopping-cart shopping-bag tag | package coins | shop
+خصم خصومات تخفيض كوبون discount offer sale coupon | badge-percent tag ticket gift | gift | shop
+دفع بطاقة محفظة payment pay card wallet checkout | credit-card wallet scan-line banknote | phone coins | shop
+توصيل شحن طرد مندوب delivery shipping parcel courier logistics | package truck package-check map-pin | truck package plane | warehouse
+مخزن مستودع مخزون warehouse stock inventory storage | warehouse boxes clipboard-list forklift | package truck | warehouse
+مشروع مشاريع مشروعات خطة خطط استراتيجية project plan strategy roadmap | target map milestone clipboard-list | flag rocket | meeting
+هدف أهداف غاية مستهدف goal target aim objective | target goal flag crosshair | flag | 
+شركة منشأة مؤسسة ناشئة company business startup enterprise firm organisation | building-2 briefcase rocket | building rocket | office
+عقد عقود توقيع قانون قوانين محام contract signature law legal lawyer court justice | scale gavel signature file-check | book | office meeting
+اجتماع نقاش مجلس لقاء meeting discussion board council conference | users messages-square presentation calendar | screen person | meeting
+قرار قرارات تصويت انتخاب رأي decision vote election choice opinion poll | vote signpost circle-check scale | flag | meeting
+جودة معيار معايير اعتماد جائزة جوائز quality standard award prize certified excellence | award medal badge-check star trophy | gift |
+مصنع مصانع تصنيع إنتاج صناعة factory manufacturing production industry | factory cog package hard-hat | factory gear package | workshop
+بناء إنشاء مقاول هندسة construction building contractor engineering architecture | construction hammer hard-hat ruler | house building | workshop
+عقار عقارات بيت بيوت منزل منازل سكن إيجار شقة real estate house home rent apartment housing property | house key-round building map-pin | house building | home
+
+# time and order
+وقت أوقات ساعة زمن دقيقة دقائق ثانية ثوان مدة سرعة time clock hour duration minute | clock timer hourglass alarm-clock | sun moon |
+تاريخ موعد مواعيد يوم أيام شهر أشهر أسبوع سنة جدول تقويم date appointment day month calendar schedule | calendar calendar-check calendar-clock | |
+ماضٍ تاريخي أرشيف سجل history past archive record log | history archive scroll-text landmark | book building | library
+مستقبل رؤية غد future vision tomorrow | telescope sunrise rocket binoculars | rocket sun |
+صباح فجر شروق نهار morning dawn sunrise | sunrise sun coffee | sun cup | home cafe
+ليل مساء نوم غروب night evening sleep sunset | moon bed sunset star | moon | home
+سريع سرعة فوري عاجل fast speed quick instant urgent | zap gauge rocket timer | rocket car |
+بطيء انتظار تأخير طابور slow wait delay queue | hourglass clock-alert loader | person | reception
+تكرار دورة إعادة تدوير repeat cycle loop recycle again | refresh-cw repeat recycle rotate-ccw | globe |
+بداية انطلاق إطلاق start launch begin kickoff | rocket play flag sunrise | rocket flag |
+نهاية إنجاز تم اكتمال finish done complete success achievement | circle-check check-check flag trophy | flag |
+
+# talking and knowing
+رسالة رسائل محادثة دردشة تواصل message chat conversation communication | message-circle message-square-text send messages-square | phone |
+بريد إيميل خطاب mail email letter post | mail mail-check inbox send | package | office
+هاتف هواتف جوال اتصال مكالمة phone call mobile smartphone | smartphone phone phone-call headset | phone | office
+خبر أخبار صحافة إعلام جريدة news press media newspaper journalism | newspaper megaphone radio rss | screen book | stage
+تسويق إعلان حملة marketing advertising campaign brand promotion | megaphone target sparkles chart-line | screen | office
+سؤال أسئلة استفسار مساعدة دعم question help support faq | circle-question-mark life-buoy headset message-circle | person phone | office reception
+فكرة أفكار ابتكار إبداع حل idea innovation creativity solution invention | lightbulb sparkles puzzle wand-sparkles | bulb | workshop
+معلومة تنبيه إشعار information notice notification alert | info bell circle-alert megaphone | phone |
+خطر مخاطر تحذير خطأ أخطاء مشكلة مشاكل danger warning error problem risk issue | triangle-alert octagon-alert circle-x siren | fire |
+كتاب كتب قراءة مكتبة قصة book reading library story novel | book-open library bookmark glasses | book | library
+كتابة تحرير مقال قلم writing editing article pen author | pen-tool pencil notebook-pen file-text | book laptop | library office
+ترجمة لغة كلمة كلمات translation language word speech | languages book-a message-square-text | book globe | class
+قرآن مسجد مساجد صلاة رمضان إسلام quran mosque prayer ramadan islam | moon-star book-open star hand-heart | mosque moon book |
+سر ثقة وعد أمانة trust promise secret honesty | handshake shield-check heart lock | |
+
+# places and travel
+مدينة مدن شارع شوارع حي أحياء بلدية city street neighbourhood municipality urban town | building-2 map-pin signpost lamp | building house car | street
+موقع مواقع خريطة خرائط مكان أماكن عنوان location map place address site | map-pin map navigation compass | globe flag | street
+سفر رحلة طيران مطار سياحة travel trip flight airport tourism airline | plane plane-takeoff luggage ticket | plane globe | reception
+سيارة سيارات قيادة طريق طرق مرور car driving road traffic vehicle | car route traffic-cone fuel | car | street
+حافلة قطار نقل مواصلات bus train transport metro transit | bus train-front route ticket | truck car | street
+سفينة سفن بحر ميناء موانئ ship sea port marine boat fishing | ship anchor waves sailboat fish | ship |
+دراجة مشي رياضة جري bike walk running cycling | bike footprints heart-pulse route | person tree | garden street
+فندق حجز غرفة hotel booking room stay | hotel bed key-round concierge-bell | building | reception home
+عالم دولي دول كوكب أرض world global international planet earth | globe earth map languages | globe |
+وطن دولة حكومة وزارة country nation government ministry state | landmark flag crown scale | flag building | office reception
+صحراء رمل جمل بر desert sand dune camping | sun tent tree-palm mountain | palm mountain sun |
+جبل تسلق مغامرة mountain climbing adventure hiking | mountain mountain-snow compass tent | mountain flag |
+حديقة منتزه garden park picnic | trees flower-2 sprout bird | tree plant | garden
+
+# nature, food, animals
+ماء مياه لتر سقي ري عطش water irrigation litre thirst drink hydration | droplets droplet glass-water waves | drop cup |
+شجرة أشجار زراعة نخيل tree trees planting palm forest | tree-deciduous tree-palm trees sprout | tree palm plant | garden
+نبات زهرة زهور ورد ورقة plant flower leaf rose | flower-2 leaf sprout clover | plant | garden
+مزرعة مزارع محصول محاصيل قمح فلاح تمر farm crop wheat farmer agriculture harvest dates | wheat tractor sprout sun | palm plant sun |
+طقس مطر سحاب حرارة weather rain cloud temperature climate | cloud-rain cloud-sun thermometer wind | cloud sun |
+شمس صيف حر sun summer heat hot | sun thermometer-sun umbrella glasses | sun |
+برد شتاء ثلج cold winter snow ice | snowflake thermometer-snowflake cloud-snow | cloud |
+هواء رياح غبار تلوث air wind dust pollution | wind cloud-fog tornado factory | windmill cloud |
+بيئة استدامة أخضر environment sustainability green eco climate | leaf recycle sprout earth | tree globe windmill | garden
+طاقة كهرباء شمسية energy electricity power solar wind renewable | zap plug sun battery-charging | solar windmill bulb battery |
+نفط غاز وقود oil gas fuel petrol | fuel flame droplet factory | factory drop truck |
+نار حريق طفاية fire flame burn extinguisher | flame fire-extinguisher siren | fire |
+حيوان حيوانات قطة قطط كلب طير animal cat dog bird pet | paw-print cat dog bird | tree | garden
+سمك دجاج لحم fish chicken meat seafood | fish drumstick beef egg | |
+طعام أكل وجبة وجبات مطعم مطاعم food meal restaurant eat dinner lunch | utensils soup salad chef-hat | cup | cafe
+قهوة شاي مقهى coffee tea cafe | coffee cup-soda bean croissant | cup | cafe
+خبز مخبز حلوى كعك bread bakery cake sweets dessert | croissant cake cookie wheat | cup | cafe shop
+فاكهة خضار صحي تغذية fruit vegetables healthy nutrition diet | apple carrot grape cherry | plant | shop
+
+# body and life
+قلب حب نبض heart love pulse | heart heart-pulse hand-heart | |
+دواء أدوية صيدلية جرعة medicine pharmacy dose drug pill | pill syringe tablets test-tube | flask | clinic shop
+عين بصر رؤية نظر eye vision sight look | eye glasses scan-eye telescope | |
+أذن سمع صوت ear hearing sound listen | ear volume-2 headphones audio-lines | | stage
+عقل ذكاء تفكير نفسي mind brain thinking mental psychology | brain lightbulb puzzle brain-circuit | bulb |
+رياضة لياقة تمرين نادي sport fitness exercise gym | dumbbell trophy medal heart-pulse | person | 
+كرة مباراة بطولة لعبة ball match tournament football game league | trophy volleyball goal medal | flag |
+راحة نوم إجازة rest sleep holiday vacation relax | bed sofa tree-palm umbrella | palm moon | home
+ملابس أزياء خياطة clothes fashion tailor | shirt scissors shopping-bag | | shop
+زواج زفاف احتفال عيد wedding party celebration eid birthday | party-popper gift cake gem | gift | stage
+
+# technology
+حاسوب حواسيب كمبيوتر تقنية computer laptop technology tech pc | laptop monitor cpu keyboard | laptop screen | office lab
+تطبيق برنامج برامج واجهة app application software interface | smartphone app-window layout-grid | phone laptop | office
+موقع ويب إنترنت متصفح website web internet browser online | globe app-window mouse-pointer-click wifi | laptop globe |
+برمجة كود مطور programming code developer coding | code terminal git-branch bug | laptop | office lab
+ذكاء اصطناعي نموذج آلي artificial intelligence ai model machine learning | brain-circuit sparkles bot cpu | server bulb | lab
+روبوت أتمتة آلة robot automation machine bot | bot cog workflow cpu | gear factory | workshop lab
+بيانات تحليل إحصاء data analysis statistics analytics | database chart-column chart-pie search | server screen | office
+سحابة خادم استضافة cloud server hosting backup | cloud server hard-drive cloud-upload | cloud server |
+شبكة اتصال واي فاي network connection wifi signal | wifi network radio-tower router | server phone |
+أمن حماية أمان تشفير security protection safe encryption cyber | shield-check lock key-round fingerprint-pattern | |
+خصوصية هوية بصمة privacy identity fingerprint | fingerprint-pattern id-card eye-off lock | phone |
+كلمة مرور قفل مفتاح دخول password lock key login access | key-round lock-open log-in lock | |
+كاميرا صورة صور تصوير camera photo photography picture | camera image aperture images | phone screen | stage
+فيديو فيلم سينما بث video film cinema movie stream | clapperboard film video tv | screen | stage
+موسيقى أغنية عزف music song instrument | music guitar mic headphones | | stage
+تصميم رسم فن ألوان design drawing art colour color painting | palette brush pen-tool paintbrush | | workshop
+لعبة ألعاب ترفيه game gaming play entertainment | gamepad-2 dices puzzle joystick | screen | home
+بطارية شاحن battery charger | battery battery-charging plug zap | battery phone |
+طابعة ورق مستند ملف printer paper document file pdf | printer file-text file paperclip | book | office
+بحث علم مختبر تجربة research science laboratory experiment | microscope flask-conical atom search | flask | lab
+فضاء قمر نجم قمر صناعي space moon star satellite astronomy | rocket satellite orbit telescope | rocket moon sun globe |
+رياضيات حساب رقم هندسة math numbers calculation geometry | calculator sigma pi triangle | | class
+قياس وزن طول مسطرة measure weight length size | ruler scale weight gauge | |
+أداة أدوات إصلاح صيانة عدة tool repair maintenance fix | wrench hammer drill cog | gear | workshop
+إعدادات ضبط تحكم settings control adjust options | settings sliders-horizontal toggle-right cog | gear |
+
+# actions and signs
+مسح رمز باركود scan qr code barcode | scan-line qr-code barcode scan | phone |
+حضور غياب تسجيل attendance absence check-in registration present | user-check clipboard-check calendar-check user-x | phone person | meeting class
+قائمة مهام تذكير list tasks to-do reminder checklist | list-checks clipboard-list check bell | |
+تقرير وثيقة ملخص report document summary paper | file-text file-check chart-column printer | book screen | office meeting
+إضافة زيادة جديد add plus new increase | plus circle-plus sparkles | |
+حذف إلغاء رفض منع delete cancel reject forbid stop no | trash-2 ban circle-x x | |
+قبول موافقة صحيح نعم accept approve correct yes agree | check circle-check thumbs-up badge-check | |
+مشاركة نشر إرسال share publish send | share-2 send upload link | phone |
+تحميل حفظ تنزيل download save | download save hard-drive folder-down | |
+ربط تكامل وصل link integration connect join | link plug workflow puzzle | |
+فصل قطع انقطاع disconnect cut offline separate | unplug wifi-off unlink scissors | |
+اختيار طريق مفترق choose path crossroads options | signpost split list-checks mouse-pointer-click | |
+مقارنة توازن عدل compare balance fairness versus | scale arrow-left-right columns-2 | |
+فتح باب دخول خروج open door enter exit | door-open log-in log-out key-round | building | reception
+هدية هدايا مكافأة ولاء gift reward loyalty bonus | gift award star badge-percent | gift | shop
+رحلة العميل تجربة experience journey customer satisfaction | smile route star heart | person | reception shop
+رضا رضى سعادة ابتسامة satisfaction happiness smile | smile laugh star thumbs-up | person |
+قوة صبر تحمل strength patience endurance | dumbbell mountain shield anchor | mountain |
+ضوء إنارة مصباح light lamp lighting | lightbulb lamp sun flashlight | bulb |
+نظافة غسيل تعقيم cleaning washing hygiene laundry | sparkles washing-machine spray-can droplets | drop | home
+نفايات قمامة تدوير waste garbage trash recycling | trash-2 recycle leaf | truck |
+
+# food, home, daily life
+خبز مخبز عجين فرن bread bakery bake dough oven pastry | croissant wheat cooking-pot flame | package | cafe shop workshop
+مطبخ طبخ طاهٍ kitchen cook cooking chef recipe | chef-hat cooking-pot utensils flame | cup fire | home cafe
+مغادرة استقالة تسرب ترك دوران leave leaving quit turnover resign attrition exit | log-out door-open user-minus | person | office
+راتب رواتب أجر أجور مكافأة wage wages salary pay bonus | banknote wallet hand-coins | coins | office
+
+# water and machines
+ملح مالح ملوحة رواسب معادن كالسيوم salt salty saline mineral calcium | gem waves flask-conical droplets | flask mountain |
+مضخة ضخ ضغط محرك pump pressure motor engine compressor | gauge fan cog zap | gear | workshop
+أنبوب أنابيب خط تمديد pipe pipes pipeline tube plumbing | cylinder route waypoints wrench | | workshop
+صنبور حنفية شرب عذب tap faucet drinking freshwater | droplet glass-water droplets | drop cup | home
+ترشيح مرشح فلتر غشاء تنقية filter filtration membrane purify purification | funnel layers sparkles shield-check | flask | lab
+خزان تخزين حوض tank reservoir cistern container | cylinder droplets database | battery drop | warehouse
+
+# which world says it: > words | world | how
+> غلاف افتتاح بداية عنوان ترحيب cover opening title welcome intro | emblem | the first slide
+> خاتمة ختام شكر وداع ending closing thanks goodbye conclusion | emblem | the last slide
+> كلمة شعار هدف فكرة رمز word slogan goal idea symbol | shape | one word, number or icon laid in tiles
+> تحول تغير يصبح change becomes transformation turns | shape | "forms": the tiles go from one to the next
+> خريطة مواقع فروع مناطق map locations branches regions coverage | shape | "map" with "pins"
+> مكان أماكن أين غرفة بيئة where place places room venue | rooms | up to four furnished places
+> تطبيق شاشة برنامج منصة موقع app screen software platform website demo interface | devices | real screenshots, or a plain screen from words
+> رابط تسجيل انضم حمّل امسح link register join download scan signup | code | a QR code people scan from the screen
+> أمان خصوصية حماية انقطاع security privacy protection offline safe | shield | a wall of tiles round what is protected
+> فرق فريق مجموعات توزيع أدوار teams team groups roles assignment | groups | people or short lines on two to four sides
+> مقارنة مقابل قبل بعد فرق compare comparison versus before after difference | groups | two sides with short lines; amounts go to bars
+> كم عدد أعداد أرقام إحصاءات نتائج إنجازات many number numbers totals results stats achievements | counts | two to four numbers, each area as large as its number
+> نمو زيادة نقص سنوات أشهر مبيعات ميزانية تكلفة growth increase decrease years months sales budget cost chart trend amounts | bars | towers from zero; "series" for several sets
+> نسبة حصة مئوية معظم percent percentage share proportion most rate | crowd | out of a hundred figures, so many
+> خطوات مراحل كيف طريقة عملية إجراء خطة steps stages how process procedure method plan journey | steps | two to seven, one after another
+> زمني تاريخ تطور محطات timeline history milestones evolution | steps | "number" holds the year of each
+> دورة حلقة تكرار cycle loop circular recurring | steps | "loop": true
+> نصائح قائمة مهام أجندة محاور متطلبات شروط أسباب tips list agenda topics requirements conditions reasons checklist | list | five rows or fewer
+> خيارات مزايا أفكار باقات أسعار خدمات منتجات options features benefits ideas plans pricing services products offers | cards | two to six; each can have a back
+> سؤال أسئلة جواب خرافة حقيقة اختبار question questions answer myth fact quiz | cards | the question in front, the answer on its "back"
+> طبقات مستويات هرم تكوين تحت layers levels pyramid structure stack underneath | layers | from the top one down
+> علاقات علاقة نظام شركاء قنوات أطراف مرتبط تأثير relations system partners channels ecosystem stakeholders connected effects | hub | one thing in the middle, up to seven round it
+> تقرير نموذج وثيقة مطبوع كتيب report form document printed brochure | pages | up to three pages
+> اقتباس قول رأي شهادة تكريم إعلان quote saying testimonial certificate award announcement | exhibit | the viewer can type a name on it
+> صورة صور معرض فوتوغرافية photo photos picture pictures gallery | photos | real photographs, up to six
+> منتج جهاز آلة مبنى أجزاء مكونات تشريح شكل product device machine building parts components anatomy object | model | ready things and simple shapes, parts named

@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+examples/*/deck.html
+examples/*/check/
+examples/*/sound/
+examples/*/voice/

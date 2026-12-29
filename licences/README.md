@@ -1,0 +1,3 @@
+- `fonts/ElMessiri-*`, `fonts/ReadexPro-*`: SIL Open Font License 1.1 (`OFL-ElMessiri.txt`, `OFL-ReadexPro.txt`)
+- `engine/icons.json`: Lucide icons, ISC, some from Feather, MIT (`lucide.txt`)
+- Thmanyah Serif Display is not in this folder. The build takes it from this machine when it is installed.

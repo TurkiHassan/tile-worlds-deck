@@ -1,0 +1,22 @@
+// counts: how many of each. With names, every person walks to their island; without, each island is as large as its number.
+WORLD.counts={floor:'tint',make(d,K){
+  const R=d.items.slice(0,4),n=R.length,named=R.every(r=>r.names?.length)&&R.reduce((s,r)=>s+r.names.length,0)<=24,tn=R.map((r,i)=>tone(r.tone,i)),p=1.16,cast=DECK.people??[];
+  let isl,off=[]; // [cx, cy, cols, rows] of each island; off: the x of a plate that stands beside an island smaller than itself
+  const PL=9.8;
+  if(named)isl=n===1?[[0,0,50,28]]:n===2?[[0,8,50,16],[0,-11.4,50,14]]:n===3?[[0,8,50,16],[14.5*SX,-11.4,25,14],[-14.5*SX,-11.4,25,14]]:[[14.5*SX,8.6,25,15],[-14.5*SX,8.6,25,15],[14.5*SX,-10.4,25,15],[-14.5*SX,-10.4,25,15]];
+  else{const v=R.map(r=>Math.max(0,r.size??(amount(r.value)||0))),S=v.reduce((a,b)=>a+b,0)||1,side=v.map(x=>Math.sqrt(x/S*1340)),big=v.indexOf(Math.max(...v)),rest=R.map((_,i)=>i).filter(i=>i!==big),B=side[big]*p,small=i=>side[i]*p<11.6,high=i=>small(i)?Math.max(PL,side[i]*p):side[i]*p,colH=rest.reduce((s,i)=>s+high(i)+2.4,-2.4),W=Math.max(0,...rest.map(i=>side[i]*p+(small(i)?1+PL:0)));isl=[];const sx=big===0?SX:-SX,tot=B+(rest.length?2.4+W:0);isl[big]=[sx*(tot/2-B/2),0,Math.round(side[big]),Math.round(side[big])];let y=Math.max(colH,0)/2;for(const i of rest){const s=side[i]*p,h=high(i),k=Math.max(2,Math.round(side[i])),inner=sx*(W-tot/2);isl[i]=[small(i)?inner-sx*s/2:-sx*(tot/2-W/2),y-h/2,k,k];if(small(i))off[i]=inner-sx*(s+1+PL/2);y-=h+2.4}}
+  const start=[];let s0=0;isl.forEach(([,,c,r])=>{start.push(s0);s0+=c*r});
+  const who=[];if(named){let k=0;R.forEach((r,s)=>r.names.forEach((nm,j)=>{const q=cast.indexOf(nm);who.push({nm,s,j,k,i:q<0?k:q,tex:ART.chip(nm,q<0?k:q)});k++}))}
+  const wide=s=>isl[s][2]>30,seat=(s,j)=>{const[x,y,c]=isl[s];if(wide(s)){const m=8;return[(25-((j%m)*5.35)-(j>=m?2.7:0))*SX,y+3.3-(j>=m?6.6:0),1.9]}const cnt=R[s].names.length;return cnt<=2?[x+(9.9*SX-j*7*SX)+(cnt===1?-5*SX:0),y,1.9]:[x+(10.4-(j%3)*5.3)*SX,y+3-((j/3)|0)*6,1.9]};
+  const plate=s=>{const[x,y,c]=isl[s];return named?[wide(s)?-23.6*SX:x-8.5*SX,y,wide(s)?1.25:1]:off[s]!==undefined?[off[s],y,PL/10]:[x,y,Math.min(1.9,isl[s][2]*p/13)]},nums=R.map((r,i)=>ART.num(r.value,r.label,css(tn[i].plate),{big:!named}));
+  return{cues:[.81,2.38,3.67,4.8].slice(0,n),hold:5.6,roomy:1.1,tight:1.12,
+    cam:t=>named?{tar:[tall()?0:3.6,.6,0],dist:mix(102,109,sst(0,4,t)),yaw:mix(-.12,.14,sst(0,4,t)),pit:mix(.42,.56,sst(0,3,t)),lens:.9}:{yaw:mix(-.12,.14,sst(0,4,t)),pit:mix(.42,.56,sst(0,3,t)),lens:.9},
+    ...(named?{}:{keep:()=>boxPts(...isl.map(([x,y,c,r])=>[x-c*p/2,y-r*p/2,0,x+c*p/2,y+r*p/2,4]),...off.flatMap((x,s)=>[[x-PL/2,isl[s][1]-PL/2,0,x+PL/2,isl[s][1]+PL/2,4]]))}),
+    form(i,t,o){for(let s=n-1;s>=0;s--)if(i>=start[s]){const[x,y,c,r]=isl[s];trayT(o,i-start[s],c,r,x,y,p,tn[s].tile,.8);if(o[7]<.01)return;if(K.enter!=='flip'&&!land(o,t,.3+s*.18+h1(i)*.5,.55,5))return;o[2]+=(named?2:2.6)*(K.v['k'+s]??0);return}Z(o)},
+    spots:()=>isl.map(([x,y])=>[x,y,2]),
+    panels(t,c,P,X){for(const h of who){const b=seat(h.s,h.j),from=K.prev?.spotOf?.(h.nm)??[b[0]*1.6,-34,8],w0=h.k-who.findIndex(q=>q.s>0),t0=c[h.s]-.35+(h.s?h.j%6*.12:h.k*.03),wt=[(w0*8.4-6.4)*SX,-25.6,1.7],near=K.prev?.spotOf?.(h.nm),q=h.s&&near?t<t0?fly(t,c[0]-.4+w0*.06,.7,from,wt,9):fly(t,t0,.7,wt,b,9):fly(t,t0,.7,from,b,9),L=K.v['k'+h.s]??0;q[2]+=L*(4+.5*Math.sin(t*3+h.i));P.push({id:'who:'+h.nm,mesh:sl(5.7,5.7,.9,1.7,.16,.16,8),tex:h.tex,pos:q,quat:qx(1,0,0,PI*2*ease(t,t0,.7)),scale:mix(1,.86,ease(t,t0,.7))*(near?1:sst(t0-.1,t0+.2,t))*(wide(h.s)||R[h.s].names.length<3?1:.84),col:C.paper,rough:.4,lit:.25})}
+      R.forEach((r,s)=>{const[x,y,k]=plate(s),z=K.enter==='out'&&!s?1:clamp((t-c[s]+.05)/.6),at=[x,y,mix(12,2.2,outq(z))+(K.v['k'+s]??0)*5];z>0&&P.push({mesh:sl(10,10,1.1,2.8,.2,.2,8),tex:nums[s],scale:sst(0,.3,z)*k,col:tn[s].plate,rough:.4,lit:.25,...(s?{pos:at,quat:qx(0,1,0,(1-outq(z))*-PI)}:turning(X,at,qx(0,1,0,(1-outq(z))*-PI)))})})},
+    port:()=>{const[x,y,k]=plate(0);return{p:[x,y,2.2],w:10*k,h:1.1*k,turn:1}},
+    live(dt,E){if(K.want.sel!==undefined)for(let s=0;s<n;s++){K.spr['k'+s]??=0;K.v['k'+s]=K.to('k'+s,K.want.sel===s?1:0,dt,E)}},
+    controls:[{kind:'choice',label:d.pick??K.T.pick,options:R.map(r=>({name:r.button??`${r.value} ${r.label}`,say:r.note})),pick:i=>K.want.sel=i}],
+    sounds:c=>R.flatMap((r,i)=>[['wood',c[i]+.3,[78,74,69,66][i],.28],['thud',c[i]+.3,100-i*10,.26]])}}};

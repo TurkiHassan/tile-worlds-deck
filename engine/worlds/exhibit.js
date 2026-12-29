@@ -1,0 +1,16 @@
+// exhibit: one picture, certificate or saying turns to face us over a field of tiles; its words can be typed by the viewer.
+WORLD.exhibit={floor:'deep',make(d,K){
+  const list=(d.pictures??[d]).slice(0,5),field=d.input,im=x=>IMG[x.image],ratio=list.map(x=>im(x)?im(x).width/im(x).height:x.quote?1.6:1200/849),typed={s:''};
+  const draw=(x,i)=>{const it=list[i],r=ratio[i];if(im(it)){const w=r>=1?1200:Math.round(1200*r),h=Math.round(w/r);return tex(K.id+'e'+i,w,h,c=>{c.drawImage(im(it),0,0,w,h);if(field&&i===0){const s=typed.s||field.value||field.placeholder,f=field;let z=(f.size??.055)*h;const max=(f.max??.36)*w;c.font=F.d(z,700);const m=c.measureText(s).width;if(m>max)z*=max/m;say(c,s,(f.x??.5)*w,(f.y??.47)*h,F.d(z,700),f.color??'#1C2320','center')}})}
+    return tex(K.id+'e'+i,1200,Math.round(1200/r),(c,w,h)=>{const k=ART.award({...it,name:it.quote?undefined:typed.s||field?.value||field?.placeholder||it.name});TEX[k].draw(c,1200,849);delete TEX[k]})};
+  const face=list.map((_,i)=>draw(0,i)),size=ratio.map(r=>{const h=Math.min(32.55*Math.sqrt(1200/849/Math.max(.4,r)),41),w=Math.min(h*r,50);return[w,w/r]});
+  const seeds=memo(()=>{const L=[];for(let i=0;i<M;i++){const k=i+520,r=.98*Math.sqrt(k),a=k*2.39996323,g=(r-22)/22,h=.8+g*5.2;L.push(V(A(),Math.cos(a)*r,Math.sin(a)*r,h/2,1.5+g*.35,1.5+g*.35,h,h1(k)<.62-g*.35?C.brass:C.em,h1(k)<.62-g*.35?1:0,.3,0,a))}return L}),flip={n:0,side:[0,0]};
+  const pose=t=>{const u=clamp((t-.3)/1),e=outq(u);return{u,pos:[0,0,mix(-3,8.5,e)+Math.sin(PI*u)*10],quat:qe(-.04+Math.sin(t*.9)*.015,((1-e)*-PI*1.5+Math.sin(t*.7)*.03)*SX,0)}};
+  return{cues:[.76,2.19],hold:4.6,roomy:1.16,tight:.92,scrim:true,
+    cam:t=>({tar:[tall()?0:4.6,0,5],dist:mix(99,106,sst(0,4,t)),yaw:mix(.14,-.16,sst(0,4.2,t)),pit:mix(.4,.3,sst(0,3,t)),lens:.9}),
+    form(i,t,o){const m=seeds()[i],a=t*.05,c=Math.cos(a),s=Math.sin(a);o.set(m);o[0]=m[0]*c-m[1]*s;o[1]=m[0]*s+m[1]*c;const r=Math.hypot(m[0],m[1]);o[2]+=Math.sin(t*2.4-r*.22)*.7;if(K.enter==='in'&&t<1.4){const u=sst(.1,1.2,t-h1(i)*.2);grow(o,u)}},
+    port:t=>{const p=pose(Math.max(t,1.4)),[w,h]=size[flip.side[0]];return{p:[0,0,8.5],q:p.quat,w:Math.min(w,h)*.9,h:.3,turn:1}},
+    panels(t,c,P,X){const p=K.enter==='out'?pose(Math.max(t,1.4)):pose(t),a=K.v.side??0,i=flip.side[Math.round(a)%2],[w,h]=size[i];p.u>0&&P.push({mesh:sl(w,h,.3,.5,.08),tex:face[flip.side[0]],texB:X.q?undefined:face.length>1?face[flip.side[1]]:undefined,litB:.14,pos:X.up?p.pos.map((v,n)=>v+X.up[n]):[p.pos[0],p.pos[1],p.pos[2]+Math.abs(Math.sin(PI*a))*7],quat:X.q??qm(p.quat,qx(0,1,0,PI*a)),scale:sst(0,.3,p.u),col:C.paper,colB:X.door??C.brass,rough:.5,lit:.14})},
+    live(dt,E){if(K.want.sel!==undefined){K.spr.side??=0;K.v.side=K.to('side',flip.n,dt,E*.7)}},reset(){flip.n=0;flip.side=[0,0]},
+    controls:field?[{kind:'input',label:field.label,placeholder:field.placeholder,max:field.letters??26,input(v,ui){typed.s=v.trim();ui.redraw(face[0])}}]:list.length>1?[{kind:'choice',label:d.pick??K.T.pick,options:list.map((x,i)=>({name:x.name??String(i+1),say:x.note})),start:0,pick(i){if(flip.side[flip.n%2]===i)return;flip.n++;flip.side[flip.n%2]=i;K.want.sel=i}}]:[{kind:'again',label:d.again}],
+    sounds:c=>[['wood',.95,83,.2],['bells',c[1]-.02]]}}};

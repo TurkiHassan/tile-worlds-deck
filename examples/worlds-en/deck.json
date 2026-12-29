@@ -1,0 +1,415 @@
+{
+  "title": "Bluebird: every world",
+  "description": "One sample of every world, about an invented airline.",
+  "lang": "en",
+  "theme": {"brand": "#1D4ED8", "accent": "#F59E0B"},
+  "people": ["Ann Lee", "Omar Reid", "Iris Holm"],
+  "note": "The airline and its numbers are invented.",
+  "slides": [
+    {
+      "id": "emblem",
+      "world": "emblem",
+      "size": "big",
+      "title": "Bluebird",
+      "text": "A small airline for short trips.",
+      "say": "Bluebird. A small airline for short trips.",
+      "data": {"ring": "circle", "bead": true, "core": {"icon": "bird"}, "color": "brand"},
+      "controls": "world"
+    },
+    {
+      "id": "shape",
+      "world": "shape",
+      "title": "One hour, not four",
+      "text": "Door to door, for three hundred kilometres.",
+      "say": "One hour in the air, instead of four on the road.",
+      "data": {"text": "60 min"}
+    },
+    {
+      "id": "rooms",
+      "world": "rooms",
+      "title": "We thought about every wait",
+      "text": "Three places where travellers lose time.",
+      "say": "At check-in, | at security, | and at the gate.",
+      "data": {
+        "pick": "The wait",
+        "places": [
+          {"kind": "reception", "name": "Check-in", "note": "Done on your phone, the day before."},
+          {"kind": "office", "name": "Security", "note": "You book your minute."},
+          {"kind": "meeting", "name": "Gate", "note": "Doors close five minutes before."}
+        ]
+      }
+    },
+    {
+      "id": "devices",
+      "world": "devices",
+      "title": "Your phone is the ticket",
+      "text": "Scan once and walk on.",
+      "say": "Your phone is the ticket. | One scan at the gate, | and you are on board.",
+      "data": {
+        "scan": true,
+        "device": {
+          "kind": "phone",
+          "ui": {
+            "title": "Boarding pass",
+            "sub": "BB 204",
+            "hero": {"value": "12A", "label": "Seat"},
+            "rows": [
+              {"icon": "plane", "title": "Leeds to Cork", "sub": "Tue 9 June", "value": "08:40"},
+              {"icon": "door-open", "title": "Gate 4", "sub": "closes at 08:35"}
+            ],
+            "button": "Show the code"
+          }
+        },
+        "second": {
+          "kind": "tablet",
+          "ui": {
+            "title": "Gate 4",
+            "rows": [
+              {"who": "Ann Lee", "title": "Ann Lee", "value": "12A", "tone": "good"},
+              {"who": "Omar Reid", "title": "Omar Reid", "value": "12B"},
+              {"who": "Iris Holm", "title": "Iris Holm", "value": "14C"}
+            ]
+          }
+        },
+        "result": {"who": "Ann Lee", "title": "Ann Lee", "sub": "On board", "value": "08:21", "tone": "good"},
+        "repeat": {
+          "who": "Ann Lee",
+          "title": "Ann Lee",
+          "sub": "Already on board",
+          "value": "08:21",
+          "tone": "warn",
+          "label": "Scan it again",
+          "say": "**Already on board.** The gate counts everyone once."
+        }
+      }
+    },
+    {
+      "id": "code",
+      "world": "code",
+      "title": "A new code every 20 seconds",
+      "text": "So a photograph of it is worthless.",
+      "say": "A new code every twenty seconds, | so a photograph of it is worthless.",
+      "data": {
+        "codes": ["BB204-7F3K", "BB204-M9QX", "BB204-2WAD"],
+        "seconds": 20,
+        "photo": {
+          "front": "Screenshot",
+          "back": "Too old",
+          "why": "Not accepted",
+          "limit": 30,
+          "label": "The picture is {n} old",
+          "unit": "seconds",
+          "good": "**Still valid.**",
+          "bad": "**Too old.** The gate refuses it."
+        }
+      }
+    },
+    {
+      "id": "shield",
+      "world": "shield",
+      "title": "It works in flight mode",
+      "text": "The pass is kept on the phone, not on our servers.",
+      "say": "The signal goes, | and your pass stays on the phone.",
+      "data": {
+        "icon": "wifi",
+        "inside": {
+          "ui": {
+            "title": "Boarding pass",
+            "sub": "BB 204",
+            "hero": {"value": "12A", "label": "Seat"},
+            "rows": [{"icon": "plane", "title": "Leeds to Cork", "value": "08:40"}, {"icon": "door-open", "title": "Gate 4"}]
+          }
+        },
+        "again": "Cut the signal again"
+      }
+    },
+    {
+      "id": "groups",
+      "world": "groups",
+      "title": "What we kept and what we cut",
+      "text": "Fewer things, done well.",
+      "say": "We kept a real seat, a bag and coffee. We cut what few people missed.",
+      "data": {
+        "pick": "The list",
+        "groups": [
+          {
+            "name": "Kept",
+            "tone": "good",
+            "items": ["A real seat", "A free bag", "Water and coffee"],
+            "note": "Nobody pays extra for these."
+          },
+          {
+            "name": "Cut",
+            "tone": "bad",
+            "items": ["Paper tickets", "Lounges", "Printed menus", "Loyalty points"],
+            "note": "We asked first: few people missed them."
+          }
+        ]
+      }
+    },
+    {
+      "id": "counts",
+      "world": "counts",
+      "title": "The first year in three numbers",
+      "text": "Every area is drawn to scale.",
+      "say": "Two thousand nine hundred flights. | Nearly all of them left on time, | and a hundred and twenty left late.",
+      "data": {
+        "pick": "The number",
+        "items": [
+          {"value": "2,900", "label": "flights", "tone": "brand", "note": "About **eight** a day."},
+          {"value": "2,780", "label": "left on time", "tone": "good", "note": "That is **96%**."},
+          {"value": "120", "label": "left late", "tone": "accent", "note": "Fog, mostly."}
+        ]
+      }
+    },
+    {
+      "id": "bars",
+      "world": "bars",
+      "title": "Rail wins below 200 km",
+      "text": "Minutes from door to door.",
+      "say": "Up to two hundred kilometres, the train wins. At four hundred, the plane does.",
+      "data": {
+        "pick": "The distance",
+        "series": [
+          {
+            "name": "200 km",
+            "note": "The **train** is 25 minutes faster.",
+            "values": [
+              {"name": "Train", "value": 95, "label": "95 min", "icon": "train-front"},
+              {"name": "Plane", "value": 120, "label": "120 min", "icon": "plane"},
+              {"name": "Car", "value": 140, "label": "140 min", "icon": "car"}
+            ]
+          },
+          {
+            "name": "400 km",
+            "note": "Now the **plane** saves more than an hour.",
+            "values": [{"value": 210, "label": "210 min"}, {"value": 140, "label": "140 min"}, {"value": 270, "label": "270 min"}]
+          }
+        ]
+      }
+    },
+    {
+      "id": "crowd",
+      "world": "crowd",
+      "title": "Four in ten had never flown",
+      "text": "Each figure is one traveller out of a hundred.",
+      "say": "Forty had never flown before. | Sixty had.",
+      "data": {
+        "unit": "%",
+        "pick": "The traveller",
+        "groups": [
+          {"value": 40, "name": "first flight", "tone": "accent", "note": "They look for **clear signs**."},
+          {"value": 60, "name": "flown before", "tone": "info", "note": "They look for **the shortest line**."}
+        ]
+      }
+    },
+    {
+      "id": "steps",
+      "world": "steps",
+      "title": "From sofa to seat",
+      "text": "Five steps, one hour.",
+      "say": "Book, | take the bus, | scan, | board, | and take off.",
+      "data": {
+        "pick": "The step",
+        "steps": [
+          {"name": "Book", "icon": "smartphone", "note": "Two taps."},
+          {"name": "Bus", "icon": "bus", "note": "Every ten minutes."},
+          {"name": "Scan", "icon": "scan-line", "note": "No paper."},
+          {"name": "Board", "icon": "door-open", "note": "Fifteen minutes before."},
+          {"name": "Take off", "icon": "plane-takeoff", "note": "On the minute, 96 times in 100."}
+        ]
+      }
+    },
+    {
+      "id": "list",
+      "world": "list",
+      "title": "Four promises",
+      "text": "We print them in every cabin.",
+      "say": "We leave on time. | One price, and nothing added. | A person answers the phone. | And the cabin is quiet.",
+      "data": {
+        "pick": "The promise",
+        "rows": [
+          {
+            "title": "We leave on time",
+            "sub": "or the next trip is free",
+            "icon": "clock",
+            "value": "96%",
+            "button": "Time",
+            "note": "Measured at the doors, not at the runway."
+          },
+          {
+            "title": "One price",
+            "sub": "nothing added at the end",
+            "icon": "tag",
+            "button": "Price",
+            "note": "Bag, seat and card fee are in it."
+          },
+          {
+            "title": "A person answers",
+            "sub": "within two minutes",
+            "icon": "phone",
+            "value": "2 min",
+            "button": "People",
+            "note": "From six in the morning to midnight."
+          },
+          {
+            "title": "Quiet cabins",
+            "sub": "no adverts, no sales",
+            "icon": "volume-x",
+            "button": "Quiet",
+            "note": "Only the crew speaks, and only when it matters."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cards",
+      "world": "cards",
+      "title": "Three fares, no small print",
+      "text": "Touch one to see who it is for.",
+      "say": "Light, Plus and Flex. Three fares, and no small print.",
+      "data": {
+        "pick": "The fare",
+        "cards": [
+          {
+            "number": "39",
+            "title": "Light",
+            "text": "One small bag",
+            "back": {"title": "For a day trip", "text": "Change it for ten euros"}
+          },
+          {
+            "number": "59",
+            "title": "Plus",
+            "text": "A case and a seat",
+            "tone": "accent",
+            "back": {"title": "For most people", "text": "Change it once for free"}
+          },
+          {
+            "number": "89",
+            "title": "Flex",
+            "text": "Change it any time",
+            "tone": "violet",
+            "back": {"title": "For work", "text": "Refunded until the doors close"}
+          }
+        ]
+      }
+    },
+    {
+      "id": "layers",
+      "world": "layers",
+      "title": "What a ticket pays for",
+      "text": "From the top down.",
+      "say": "The aircraft, the fuel, the airports, the crew, and a little profit on top.",
+      "data": {
+        "pick": "The cost",
+        "layers": [
+          {"name": "Profit", "icon": "coins", "tone": "accent", "note": "**1 euro** in twenty."},
+          {"name": "Crew and care", "icon": "users", "tone": "info", "button": "Crew", "note": "**6 euros** in twenty."},
+          {"name": "Airports", "icon": "building-2", "tone": "violet", "note": "**4 euros** in twenty."},
+          {"name": "Fuel", "icon": "fuel", "tone": "bad", "note": "**5 euros** in twenty."},
+          {"name": "The aircraft", "icon": "plane", "tone": "grey", "button": "Aircraft", "note": "**4 euros** in twenty."}
+        ]
+      }
+    },
+    {
+      "id": "hub",
+      "world": "hub",
+      "title": "One base, six towns",
+      "text": "Every crew sleeps at home.",
+      "say": "From Leeds to six towns, and every crew sleeps at home.",
+      "data": {
+        "pick": "The town",
+        "flow": "both",
+        "center": {"name": "Leeds", "icon": "plane"},
+        "links": [
+          {"name": "Cork", "icon": "map-pin", "note": "Three a day."},
+          {"name": "Bergen", "icon": "map-pin", "tone": "info", "note": "One a day."},
+          {"name": "Ghent", "icon": "map-pin", "tone": "violet", "note": "One a day."},
+          {"name": "Lyon", "icon": "map-pin", "tone": "accent", "note": "One a day."},
+          {"name": "Aarhus", "icon": "map-pin", "tone": "rose", "note": "One a day."},
+          {"name": "Derry", "icon": "map-pin", "tone": "good", "note": "Opens in May."}
+        ]
+      }
+    },
+    {
+      "id": "pages",
+      "world": "pages",
+      "title": "One page for the regulator",
+      "text": "The same numbers our crews see.",
+      "say": "One page for the regulator, | with the same numbers our crews see.",
+      "data": {
+        "pick": "The page",
+        "pages": [
+          {
+            "name": "Summary",
+            "org": "Bluebird",
+            "title": "Safety summary",
+            "sub": "First quarter",
+            "stats": [
+              {"value": "0", "label": "incidents"},
+              {"value": "724", "label": "flights"},
+              {"value": "98%", "label": "checks on time"}
+            ],
+            "text": ["All aircraft passed the winter inspection.", "Two crews were retrained in March."]
+          },
+          {
+            "name": "Inspections",
+            "title": "Inspections",
+            "rows": [["Aircraft", "Date", "Result"], ["BB-1", "4 Jan", "Passed"], ["BB-2", "9 Feb", "Passed"], ["BB-3", "2 Mar", "Passed"]]
+          }
+        ],
+        "badges": ["PDF"]
+      }
+    },
+    {
+      "id": "exhibit",
+      "world": "exhibit",
+      "title": "What travellers write",
+      "text": "Left on a napkin in seat 12A.",
+      "say": "Someone left this on a napkin, | in seat twelve A.",
+      "data": {"quote": "I had breakfast at home and lunch with my mother.", "name": "Ann, Leeds"}
+    },
+    {
+      "id": "photos",
+      "world": "photos",
+      "title": "The road we replace",
+      "text": "Touch the second picture.",
+      "say": "This is the road. And this is the view.",
+      "data": {
+        "pick": "The picture",
+        "ratio": 1.3333,
+        "photos": [
+          {"image": "images/road.svg", "name": "The road", "note": "An illustration: four hours of it."},
+          {"image": "images/view.svg", "name": "The view", "note": "An illustration: one hour, from seat 12A."}
+        ]
+      }
+    },
+    {
+      "id": "model",
+      "world": "model",
+      "title": "What stands at the gate",
+      "text": "Touch a part to hear why it is there.",
+      "say": "The bus, the gate, and the aircraft.",
+      "data": {
+        "pick": "The part",
+        "arrange": "row",
+        "arrows": true,
+        "parts": [
+          {"name": "Bus", "thing": "truck", "note": "Every ten minutes."},
+          {"name": "Gate", "thing": "building", "tone": "info", "note": "One gate, so nobody runs."},
+          {"name": "Aircraft", "thing": "plane", "tone": "accent", "note": "Fifty seats."},
+          {"name": "Sky", "thing": "cloud", "tone": "grey", "note": "An hour of it."}
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "world": "emblem",
+      "title": "Home for dinner, every time",
+      "text": "First flight on 9 June.",
+      "say": "Out in the morning, | back by evening. | Home for dinner.",
+      "data": {"ring": "circle", "bead": true, "core": {"icon": "bird"}, "color": "brand"},
+      "enter": "out"
+    }
+  ]
+}
